@@ -1,0 +1,17 @@
+dsh-harness2-upstream
+=====================
+
+This repository contains:
+
+1. An unmodified copy of Harness² — https://github.com/google-research/harness2
+   (commit 6868817518876de8fd170c6a8354daca273b6191, 2026-11-01) — under `upstream/`.
+   Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+
+2. An adaptation layer for DeepSeek Harness (DSH) added by this project:
+   `harness2_dsh/`, `index.js`, `cordis.patch.yml`, `package.json`, `README.md`.
+   Also licensed under the Apache License, Version 2.0.
+
+Modifications: no upstream file was changed. The adapter is separate code that imports the
+upstream Python package and adds a DSH editable surface, a DSH-backed proposer/selector
+channel (`dsh --profile <name> --json`), a generic single-task adapter, a CLI, and Windows
+compatibility shims (see `harness2_dsh/`).

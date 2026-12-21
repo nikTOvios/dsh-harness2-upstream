@@ -1,0 +1,31 @@
+# dsh-harness2-upstream bundle patch: inserts the Harness² plugin row into the
+# DSH profile roster (applied as a profile bundle layer, `dsh.bundle.patch`,
+# over dsh-base).
+#
+# The row registers:
+#   - tools `harness2_refine` (run Harness² expert refinement on a task) and
+#     `harness2_status` (inspect the recorded runs);
+#   - command `/harness2` (one-line status summary).
+#
+# Every model session runs through `dsh --profile <dshProfile> --json`, so the
+# proposer / selector / rollout sessions all use the current DSH model.
+#
+# Optional config:
+#   python: ""             # interpreter running harness2_dsh (default: <plugin>/.venv/Scripts/python.exe)
+#   dshCli: ""             # DSH CLI path (default: auto-detected dsh.cmd / DSH_CLI / PATH)
+#   dshProfile: harness2   # DSH profile used for harness2 sessions (headless + stored credentials)
+#   runsRoot: ""           # where runs / harness libraries are kept (default: $DSH_HOME/harness2/runs)
+#   defaultMode: parallel  # parallel | sequential | both
+#   defaultK: 1            # rollouts per step, 1..4
+#   defaultTimeout: 1800   # per-rollout wall clock seconds
+- insert:
+    - id: harness2
+      name: dsh-harness2-upstream
+      config:
+        python: ""
+        dshCli: ""
+        dshProfile: harness2
+        runsRoot: ""
+        defaultMode: parallel
+        defaultK: 1
+        defaultTimeout: 1800
