@@ -1,6 +1,6 @@
 {
   "name": "dsh-harness2-upstream",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DSH port of Google's Harness² (google-research/harness2): the original Python package, unmodified, wrapped by a thin DSH adapter (surface / proposer channel / task adapter) exposed as DSH tools.",
   "type": "module",
   "main": "./index.js",
@@ -10,11 +10,11 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "engines": {
-      "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+      "dsh": ">=0.3.0-rc.1 <0.5.0-0"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"

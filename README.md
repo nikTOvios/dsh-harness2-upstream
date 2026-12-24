@@ -50,7 +50,7 @@ dsh-harness2-upstream/
 
 ## 安装
 
-前置：DeepSeek Harness 0.3.x、Python 3.12（用于 `.venv`）、DSH 桌面端已存好 DeepSeek API Key。
+前置：DeepSeek Harness 0.3.0-rc.1 及以上（`engines.dsh` 为 `>=0.3.0-rc.1 <0.5.0-0`，含 0.4.0-alpha.1 等 0.4 预发布版）、Python 3.12（用于 `.venv`）、DSH 桌面端已存好 DeepSeek API Key。
 
 ```powershell
 # 1. 把本仓库克隆到 DSH 的插件目录（或任意位置）
@@ -130,7 +130,7 @@ runs/
 - DSH 工作区级可编辑面只有 `AGENTS.md` 与 `.agents/skills`；原版的 `sub_agents/`、hooks 在此 surface 上被拒绝/不存在。
 - 没有自动 judge：`DshTaskAdapter.score()` 返回 `None`，选优靠原版 selection prompt（由模型盲评）。
 - 每次模型会话都是完整 DSH 会话，会把基础系统提示一起带进去，因此 token 消耗按"会话数 × 基础上下文"估算。
-- 目前只在 Windows 11 + DSH 0.3.0-rc.4 上实测过；POSIX 上 `win_compat` 自动跳过（no-op），但未实测。
+- 兼容性：在 Windows 11 + DSH 0.3.0-rc.4 与 DSH 0.4.0-alpha.1 上实测（0.4.0-alpha.1 验证了 `dsh plugin add` 安装、bundle patch 生效和 `harness2_status` 工具调用）；POSIX 上 `win_compat` 自动跳过（no-op），但未实测。
 
 ## 致谢与许可
 
